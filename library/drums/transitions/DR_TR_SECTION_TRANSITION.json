@@ -1,0 +1,134 @@
+{
+  "$schema_refs": [
+    "library/schema/transition_schema.json",
+    "library/schema/performance_pattern.schema.json"
+  ],
+  "adaptable_properties": [
+    "duration",
+    "final accent",
+    "instrument set"
+  ],
+  "behavior_type": "TRANSITION",
+  "compatibility": {
+    "density_range": [
+      0.3,
+      1.0
+    ],
+    "energy_range": [
+      0.3,
+      1.0
+    ],
+    "feel": [
+      "STRAIGHT"
+    ],
+    "meter": [
+      "4/4"
+    ],
+    "phrase_positions": [
+      "PRE_TRANSITION",
+      "TRANSITION"
+    ],
+    "roles": [
+      "SUPPORT",
+      "TRANSITION"
+    ],
+    "section_types": [
+      "CONTINUOUS_BAR_RANGE"
+    ],
+    "subdivision": [
+      "EIGHTH",
+      "SIXTEENTH"
+    ]
+  },
+  "constraints": {
+    "forbids_required_behaviors": [
+      "break",
+      "stop"
+    ],
+    "landmark_expectations": [
+      "drum_fill"
+    ],
+    "transition_function": "SECTION_TRANSITION"
+  },
+  "context_required": {
+    "landmark_expectations": [
+      "drum_fill"
+    ]
+  },
+  "curation_policy": "deterministic: ELIGIBLE + VALID provenance + VALID schema + explicit approval",
+  "curation_status": "APPROVED",
+  "essential_properties": [
+    "transition function is present",
+    "rising contour",
+    "resolves to a support groove"
+  ],
+  "generalization_notes": "Abstracted from the abstraction's transition records. The literal fill sequence, its source bars and its measured target intensity were discarded: only the transition function and contour remain. When a need requires a fill landmark this entry must be adapted, never substituted.",
+  "id": "DR_TR_SECTION_TRANSITION",
+  "identity_policy": {
+    "may_override_required_landmark": false,
+    "on_conflict": "REJECT_CANDIDATE",
+    "precedence": "HIGH_REQUIRED_EAB_LANDMARK_OVER_GENERIC"
+  },
+  "instrument": "drums",
+  "library_version": "PL-0.1",
+  "musical_function": "marks a structural boundary before the next section",
+  "must_not_copy": [
+    "source event stream",
+    "per-bar performance map",
+    "hit timestamps",
+    "MIDI notes or ticks",
+    "exact velocity values",
+    "microtiming sequences",
+    "literal fill sequences",
+    "source bar numbers",
+    "song section identifiers",
+    "literal fill hit sequence",
+    "measured source intensity"
+  ],
+  "provenance": [
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "Transition records observed at structural boundaries.",
+      "epistemic": "OBSERVED",
+      "stage": "SOURCE_EVIDENCE"
+    },
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "Separated the transition function from the literal fill sequences.",
+      "epistemic": "DERIVED",
+      "stage": "ABSTRACTION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Kept function and contour only; the fill remains unpromoted.",
+      "epistemic": "GENERALIZED",
+      "stage": "GENERALIZATION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Assessed against the ten generalizability questions; verdict ELIGIBLE.",
+      "epistemic": "CURATED",
+      "stage": "CURATION"
+    }
+  ],
+  "schema_version": "PL-SCHEMA-0.1",
+  "source_abstraction": {
+    "abstracted_concepts": [
+      "section transition function",
+      "rising contour",
+      "resolution"
+    ],
+    "source_artifact": "analysis/drum_groove_abstraction.json",
+    "source_bar_map_used": false
+  },
+  "validation_evidence": [
+    "M2R.3B: abstracted family-driven realization validated as executable",
+    "M2R.5: naturalization validated that the family survives performer detail",
+    "M2R.6: contextual perceptual gate; no kit promotion derived from it"
+  ],
+  "version": "1.0.0"
+}

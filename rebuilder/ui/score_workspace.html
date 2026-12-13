@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Instrumental Rebuilder · Painel musical</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="app-header"><div class="brand"><span class="brand-icon" aria-hidden="true">♫</span><div><strong>INSTRUMENTAL REBUILDER</strong><span>Espaço de reconstrução musical</span></div></div><span class="readonly">◉ Somente consulta</span></header>
+<main>
+<section class="project"><div><p class="eyebrow">PARTITURA DO PROJETO</p><h1 id="project-title"></h1><p id="project-meta"></p></div><div class="count"><strong id="total-events"></strong><span>eventos preservados</span></div></section>
+<section class="workspace" aria-label="Painel musical">
+<div class="toolbar"><div class="navigation"><button id="previous" type="button" aria-label="Compassos anteriores">←</button><div><strong id="range" aria-live="polite"></strong><span id="window-info"></span></div><button id="next" type="button" aria-label="Próximos compassos">→</button></div><div class="controls"><label>Ir ao compasso <input id="go-bar" type="number" min="1" value="1"></label><button id="go" type="button">Ir</button><label>Mostrar <select id="bar-count"><option value="4">4 compassos</option><option value="2">2 compassos</option><option value="1">1 compasso</option></select></label><div class="zoom"><button id="zoom-out" type="button" aria-label="Diminuir zoom">−</button><output id="zoom-value">100%</output><button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button></div></div></div>
+<p id="navigation-message" role="status" class="status"></p>
+<div class="workspace-body"><section class="arrangement" aria-label="Trilhas alinhadas"><div class="timeline-scroll" id="timeline-scroll" tabindex="0" aria-label="Linha do tempo; deslize para ver o trecho"><div id="timeline"></div></div><div class="legend"><span><i class="dot observed"></i>Observado</span><span><i class="dot inferred"></i>Inferido</span><span><i class="dot uncertain"></i>Incerto</span><span>◇ Ataque · duração desconhecida</span><span>▱ Pausa registrada</span><span>↔ Continuação</span></div><p class="help">As quatro trilhas usam a mesma régua. Clique em um evento para consultar sua origem. Espaço vazio significa ausência de eventos registrados, não uma pausa confirmada.</p></section>
+<aside class="inspector" aria-label="Detalhes do evento"><p class="eyebrow">EVENTO SELECIONADO</p><div id="selection-empty"><div class="empty-symbol" aria-hidden="true">⌖</div><h2>Explore a partitura</h2><p>Selecione uma nota, um ataque ou uma pausa em qualquer trilha.</p><p>Consultar os detalhes não modifica a música.</p></div><div id="selection-content" hidden><h2 id="event-title"></h2><p id="event-location"></p><dl id="event-facts"></dl><p id="continuity"></p><p id="uncertainty-note"></p><details id="event-evidence"><summary>Origem, evidências e alternativas</summary><pre id="evidence-text"></pre></details><details><summary>Registro completo do evento</summary><pre id="event-text"></pre></details><details><summary>Parte e voz de origem</summary><pre id="part-text"></pre></details></div></aside></div>
+<details class="event-browser"><summary id="event-browser-title">Consultar todos os eventos</summary><div class="catalog-controls"><label>Trilha <select id="catalog-track"><option value="all">Todas as trilhas</option></select></label><label>Buscar evento <input id="catalog-query" type="search" placeholder="Identificador ou nota"></label><span id="catalog-count" aria-live="polite"></span></div><div id="event-catalog" role="list" aria-label="Todos os eventos do SCORE"></div></details>
+</section>
+<section class="source-info"><details><summary>Sobre esta partitura e seus limites</summary><p id="source-info"></p><p>Este painel consulta uma fotografia do SCORE. Não reproduz, edita, transcreve ou reconstrói áudio. Duração notada e duração observada são informações distintas. As divisões musicais são a referência de posição; segundos são apenas âncoras de origem.</p><pre id="score-gaps"></pre><details><summary>Mapas musicais e contexto completos</summary><pre id="maps-text"></pre></details><details><summary>SCORE original completo</summary><pre id="score-original">@@RAW@@</pre></details></details></section>
+<noscript><p class="error">Ative JavaScript local para navegar nas trilhas. O SCORE completo continua disponível em “Sobre esta partitura e seus limites”.</p></noscript>
+<p id="app-error" class="error" role="alert" hidden></p>
+</main>
+<footer>SCORE-FIRST · Evidências preservadas · M3.3 / Etapa 1</footer>
+<script id="workspace-data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

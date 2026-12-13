@@ -1,0 +1,127 @@
+{
+  "$schema_refs": [
+    "library/schema/variation_schema.json",
+    "library/schema/performance_pattern.schema.json"
+  ],
+  "adaptable_properties": [
+    "which voice falls out",
+    "remaining density"
+  ],
+  "behavior_type": "VARIATION",
+  "compatibility": {
+    "density_range": [
+      0.0,
+      0.7
+    ],
+    "energy_range": [
+      0.0,
+      0.7
+    ],
+    "feel": [
+      "STRAIGHT"
+    ],
+    "meter": [
+      "4/4"
+    ],
+    "phrase_positions": [
+      "RESOLVE",
+      "CONTINUE",
+      "EXIT"
+    ],
+    "roles": [
+      "SUPPORT"
+    ],
+    "section_types": [
+      "CONTINUOUS_BAR_RANGE"
+    ],
+    "subdivision": [
+      "EIGHTH",
+      "SIXTEENTH",
+      "NONE"
+    ]
+  },
+  "constraints": {
+    "effect": "RESOLVE_RELEASE",
+    "forbids_required_behaviors": [
+      "break",
+      "stop",
+      "instrument_exit"
+    ],
+    "parent_behavior": "DR_BACKBEAT_DRIVE_FAMILY"
+  },
+  "context_required": {
+    "landmark_expectations": []
+  },
+  "curation_policy": "deterministic: ELIGIBLE + VALID provenance + VALID schema + explicit approval",
+  "curation_status": "APPROVED",
+  "essential_properties": [
+    "density released rather than increased",
+    "no new escalation introduced"
+  ],
+  "generalization_notes": "Generalized from the abstraction's post-fill resolve variation: a backbeat element falls away so the section can settle.",
+  "id": "DR_VAR_BACKBEAT_RELEASE",
+  "identity_policy": {
+    "may_override_required_landmark": false,
+    "on_conflict": "REJECT_CANDIDATE",
+    "precedence": "HIGH_REQUIRED_EAB_LANDMARK_OVER_GENERIC"
+  },
+  "instrument": "drums",
+  "library_version": "PL-0.1",
+  "musical_function": "calm resolve that releases the backbeat after a dense passage",
+  "must_not_copy": [
+    "source event stream",
+    "per-bar performance map",
+    "hit timestamps",
+    "MIDI notes or ticks",
+    "exact velocity values",
+    "microtiming sequences",
+    "literal fill sequences",
+    "source bar numbers",
+    "song section identifiers"
+  ],
+  "provenance": [
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "A resolve variation observed following the densest passage.",
+      "epistemic": "OBSERVED",
+      "stage": "SOURCE_EVIDENCE"
+    },
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "Abstracted it as a density release rather than a literal drop.",
+      "epistemic": "DERIVED",
+      "stage": "ABSTRACTION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Kept the resolve function usable after any dense passage.",
+      "epistemic": "GENERALIZED",
+      "stage": "GENERALIZATION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Assessed against the ten generalizability questions; verdict ELIGIBLE.",
+      "epistemic": "CURATED",
+      "stage": "CURATION"
+    }
+  ],
+  "schema_version": "PL-SCHEMA-0.1",
+  "source_abstraction": {
+    "abstracted_concepts": [
+      "resolve variation",
+      "backbeat release"
+    ],
+    "source_artifact": "analysis/drum_groove_abstraction.json",
+    "source_bar_map_used": false
+  },
+  "validation_evidence": [
+    "M2R.3B: abstracted family-driven realization validated as executable",
+    "M2R.5: naturalization validated that the family survives performer detail",
+    "M2R.6: contextual perceptual gate; no kit promotion derived from it"
+  ],
+  "version": "1.0.0"
+}

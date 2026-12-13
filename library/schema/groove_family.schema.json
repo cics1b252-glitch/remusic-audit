@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "library/schema/groove_family.schema.json",
+  "title": "Groove Family Entry (PL-0.1)",
+  "description": "A generalized drum groove family. Describes role, continuity behaviour and required structural properties. Contains no bar map, no variation identifiers from the source performance, and no literal hit sequence.",
+  "type": "object",
+  "required": ["id", "version", "instrument", "behavior_type", "musical_function",
+               "compatibility", "essential_properties", "adaptable_properties",
+               "constraints", "identity_policy", "provenance",
+               "source_abstraction", "validation_evidence", "curation_status"],
+  "properties": {
+    "behavior_type": {"const": "GROOVE_FAMILY"},
+    "essential_properties": {
+      "type": "array", "minItems": 1,
+      "description": "Must include a backbeat function and a pulse role."
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["forbids_required_behaviors"],
+      "properties": {
+        "forbids_required_behaviors": {"type": "array", "items": {"type": "string"}},
+        "max_hands": {"type": "integer"},
+        "max_feet": {"type": "integer"},
+        "max_simultaneous_voices": {"type": "integer"}
+      }
+    }
+  }
+}

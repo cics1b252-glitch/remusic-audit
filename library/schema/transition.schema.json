@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "library/schema/transition.schema.json",
+  "title": "Transition Entry (PL-0.1)",
+  "description": "An abstracted musical transition function. Carries the transition's role and required behaviour, never the literal fill sequence, source bar position or target intensity measured from the source song.",
+  "type": "object",
+  "required": ["id", "version", "instrument", "behavior_type", "musical_function",
+               "compatibility", "essential_properties", "adaptable_properties",
+               "constraints", "identity_policy", "provenance",
+               "source_abstraction", "validation_evidence", "curation_status"],
+  "properties": {
+    "behavior_type": {"const": "TRANSITION"},
+    "constraints": {
+      "type": "object",
+      "required": ["transition_function", "landmark_expectations"],
+      "properties": {
+        "transition_function": {"type": "string", "minLength": 1},
+        "landmark_expectations": {"type": "array", "items": {"type": "string"}},
+        "forbids_required_behaviors": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

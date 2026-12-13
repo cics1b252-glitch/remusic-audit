@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "behavior_type": "GROOVE_FAMILY",
+      "content_hash": "ede22d6d4b2482badffce643168e17e4f2d1402830749f36cdba8848e8c0e083",
+      "curation_status": "APPROVED",
+      "id": "DR_BACKBEAT_DRIVE_FAMILY",
+      "musical_function": "steady backbeat support with an eighth-note pulse",
+      "version": "1.0.0"
+    },
+    {
+      "behavior_type": "GROOVE_FAMILY",
+      "content_hash": "b13cc91fb9b5772aff13543a5584b2ed44a60b29cfdff3151c4364dd73339760",
+      "curation_status": "APPROVED",
+      "id": "DR_SPARSE_CONTINUATION_FAMILY",
+      "musical_function": "quiet continuation that never escalates without a transition",
+      "version": "1.0.0"
+    },
+    {
+      "behavior_type": "TRANSITION",
+      "content_hash": "f73e2b6343edd31fb6e4bb02672d6d76e19bd1bc4b6b31d3c4fad739e6575d87",
+      "curation_status": "APPROVED",
+      "id": "DR_TR_SECTION_TRANSITION",
+      "musical_function": "marks a structural boundary before the next section",
+      "version": "1.0.0"
+    },
+    {
+      "behavior_type": "VARIATION",
+      "content_hash": "354af5a8af36129db0d7fbd0c3bbe37eae8637b1449e2caa7e31d277361f00c7",
+      "curation_status": "APPROVED",
+      "id": "DR_VAR_BACKBEAT_RELEASE",
+      "musical_function": "calm resolve that releases the backbeat after a dense passage",
+      "version": "1.0.0"
+    },
+    {
+      "behavior_type": "VARIATION",
+      "content_hash": "813e2ffa9fd9a2d4c6221b76e9821d48a1368b4e4824a0ef58c3b79d3010525d",
+      "curation_status": "APPROVED",
+      "id": "DR_VAR_DENSITY_BUILD",
+      "musical_function": "pre-transition build that raises density while holding the backbeat",
+      "version": "1.0.0"
+    }
+  ],
+  "entry_count": 5,
+  "instrument": "drums",
+  "library_version": "PL-0.1",
+  "ordering": "ascending by id; registry order never affects MATCH",
+  "schema_version": "PL-SCHEMA-0.1"
+}

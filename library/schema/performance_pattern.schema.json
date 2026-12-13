@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "library/schema/performance_pattern.schema.json",
+  "title": "Performance Pattern Entry (PL-0.1)",
+  "description": "A reusable musical behaviour. Carries function, properties and provenance. Never carries literal performance content: no timestamps, MIDI, ticks, velocities, microtiming, renderer keys or source event streams.",
+  "type": "object",
+  "required": [
+    "id", "version", "instrument", "behavior_type", "musical_function",
+    "compatibility", "essential_properties", "adaptable_properties",
+    "constraints", "identity_policy", "provenance", "source_abstraction",
+    "validation_evidence", "curation_status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$",
+      "description": "Function-describing identifier. Never derived from a song title."
+    },
+    "version": {"type": "string"},
+    "library_version": {"type": "string"},
+    "schema_version": {"type": "string"},
+    "$schema_refs": {"type": "array", "items": {"type": "string"}},
+    "instrument": {"const": "drums"},
+    "behavior_type": {
+      "enum": ["GROOVE_FAMILY", "VARIATION", "TRANSITION", "FILL"]
+    },
+    "musical_function": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reusable musical function this behaviour serves."
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["meter", "subdivision", "feel", "roles", "section_types",
+                   "energy_range", "density_range", "phrase_positions"],
+      "properties": {
+        "meter": {"type": ["array", "null"], "items": {"type": "string"}},
+        "subdivision": {"type": ["array", "null"], "items": {"type": "string"}},
+        "feel": {"type": ["array", "null"], "items": {"type": "string"}},
+        "roles": {"type": ["array", "null"], "items": {"type": "string"}},
+        "section_types": {"type": ["array", "null"], "items": {"type": "string"}},
+        "energy_range": {
+          "type": ["array", "null"],
+          "items": {"type": "number"}, "minItems": 2, "maxItems": 2
+        },
+        "density_range": {
+          "type": ["array", "null"],
+          "items": {"type": "number"}, "minItems": 2, "maxItems": 2
+        },
+        "phrase_positions": {"type": ["array", "null"], "items": {"type": "string"}}
+      }
+    },
+    "essential_properties": {
+      "type": "array", "minItems": 1, "items": {"type": "string"},
+      "description": "Properties that define the behaviour. Adaptation may not violate them."
+    },
+    "adaptable_properties": {
+      "type": "array", "items": {"type": "string"},
+      "description": "Properties that may vary inside their declared range."
+    },
+    "constraints": {"type": "object"},
+    "identity_policy": {
+      "type": "object",
+      "required": ["may_override_required_landmark", "precedence", "on_conflict"],
+      "properties": {
+        "may_override_required_landmark": {"const": false},
+        "precedence": {"type": "string"},
+        "on_conflict": {"const": "REJECT_CANDIDATE"}
+      }
+    },
+    "provenance": {
+      "type": "array", "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["stage", "epistemic", "detail"],
+        "properties": {
+          "stage": {"enum": ["SOURCE_EVIDENCE", "ABSTRACTION", "GENERALIZATION",
+                             "CURATION", "LIBRARY_ENTRY"]},
+          "epistemic": {"enum": ["OBSERVED", "DERIVED", "INFERRED",
+                                 "GENERALIZED", "CURATED"]},
+          "detail": {"type": "string", "minLength": 1},
+          "artifacts": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "source_abstraction": {
+      "type": "object",
+      "required": ["source_artifact"],
+      "properties": {
+        "source_artifact": {"type": "string", "minLength": 1},
+        "abstracted_concepts": {"type": "array", "items": {"type": "string"}},
+        "source_bar_map_used": {"const": false}
+      }
+    },
+    "validation_evidence": {"type": "array", "minItems": 1},
+    "generalization_notes": {"type": "string"},
+    "context_required": {"type": "object"},
+    "must_not_copy": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "curation_status": {"enum": ["APPROVED", "REJECTED", "PENDING"]},
+    "curation_policy": {"type": "string"}
+  }
+}

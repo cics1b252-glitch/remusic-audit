@@ -1,0 +1,132 @@
+{
+  "$schema_refs": [
+    "library/schema/groove_family_schema.json",
+    "library/schema/performance_pattern.schema.json"
+  ],
+  "adaptable_properties": [
+    "kick presence",
+    "hat continuity",
+    "ghost level"
+  ],
+  "behavior_type": "GROOVE_FAMILY",
+  "compatibility": {
+    "density_range": [
+      0.0,
+      0.4
+    ],
+    "energy_range": [
+      0.0,
+      0.45
+    ],
+    "feel": [
+      "STRAIGHT",
+      "SPARSE"
+    ],
+    "meter": [
+      "4/4"
+    ],
+    "phrase_positions": [
+      "OPEN",
+      "CONTINUE",
+      "RESOLVE",
+      "EXIT"
+    ],
+    "roles": [
+      "SUPPORT"
+    ],
+    "section_types": [
+      "CONTINUOUS_BAR_RANGE"
+    ],
+    "subdivision": [
+      "EIGHTH",
+      "SIXTEENTH",
+      "NONE"
+    ]
+  },
+  "constraints": {
+    "forbids_required_behaviors": [
+      "break",
+      "stop"
+    ],
+    "max_feet": 2,
+    "max_hands": 2,
+    "max_simultaneous_voices": 4
+  },
+  "context_required": {
+    "landmark_expectations": []
+  },
+  "curation_policy": "deterministic: ELIGIBLE + VALID provenance + VALID schema + explicit approval",
+  "curation_status": "APPROVED",
+  "essential_properties": [
+    "no escalation without an explicit transition",
+    "reduced density relative to a driving family",
+    "silence is not implied; support role persists"
+  ],
+  "generalization_notes": "Generalized from the abstraction's reduced-intensity family, which shares the same skeleton as the driving family at lower intensity. Kept as a distinct family because its function differs: holding, not driving.",
+  "id": "DR_SPARSE_CONTINUATION_FAMILY",
+  "identity_policy": {
+    "may_override_required_landmark": false,
+    "on_conflict": "REJECT_CANDIDATE",
+    "precedence": "HIGH_REQUIRED_EAB_LANDMARK_OVER_GENERIC"
+  },
+  "instrument": "drums",
+  "library_version": "PL-0.1",
+  "musical_function": "quiet continuation that never escalates without a transition",
+  "must_not_copy": [
+    "source event stream",
+    "per-bar performance map",
+    "hit timestamps",
+    "MIDI notes or ticks",
+    "exact velocity values",
+    "microtiming sequences",
+    "literal fill sequences",
+    "source bar numbers",
+    "song section identifiers"
+  ],
+  "provenance": [
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "A reduced-intensity family observed with fewer sounding bars.",
+      "epistemic": "OBSERVED",
+      "stage": "SOURCE_EVIDENCE"
+    },
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "Identified as the same skeleton at lower intensity rather than a new groove.",
+      "epistemic": "DERIVED",
+      "stage": "ABSTRACTION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Reduced to a holding function usable under any held arrangement.",
+      "epistemic": "GENERALIZED",
+      "stage": "GENERALIZATION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Assessed against the ten generalizability questions; verdict ELIGIBLE.",
+      "epistemic": "CURATED",
+      "stage": "CURATION"
+    }
+  ],
+  "schema_version": "PL-SCHEMA-0.1",
+  "source_abstraction": {
+    "abstracted_concepts": [
+      "reduced-intensity family",
+      "quiet continuation",
+      "no escalation"
+    ],
+    "source_artifact": "analysis/drum_groove_abstraction.json",
+    "source_bar_map_used": false
+  },
+  "validation_evidence": [
+    "M2R.3B: abstracted family-driven realization validated as executable",
+    "M2R.5: naturalization validated that the family survives performer detail",
+    "M2R.6: contextual perceptual gate; no kit promotion derived from it"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,137 @@
+{
+  "$schema_refs": [
+    "library/schema/groove_family_schema.json",
+    "library/schema/performance_pattern.schema.json"
+  ],
+  "adaptable_properties": [
+    "density inside the declared range",
+    "kick anchor and syncopation detail",
+    "accent and ornament density"
+  ],
+  "behavior_type": "GROOVE_FAMILY",
+  "compatibility": {
+    "density_range": [
+      0.35,
+      1.0
+    ],
+    "energy_range": [
+      0.4,
+      1.0
+    ],
+    "feel": [
+      "STRAIGHT",
+      "BACKBEAT_FOCUSED"
+    ],
+    "meter": [
+      "4/4"
+    ],
+    "phrase_positions": [
+      "OPEN",
+      "CONTINUE",
+      "BUILD",
+      "PRE_TRANSITION",
+      "TRANSITION",
+      "RESOLVE"
+    ],
+    "roles": [
+      "SUPPORT"
+    ],
+    "section_types": [
+      "CONTINUOUS_BAR_RANGE",
+      "VERSE",
+      "CHORUS"
+    ],
+    "subdivision": [
+      "EIGHTH",
+      "SIXTEENTH"
+    ]
+  },
+  "constraints": {
+    "forbids_required_behaviors": [
+      "break",
+      "stop",
+      "instrument_exit"
+    ],
+    "max_feet": 2,
+    "max_hands": 2,
+    "max_simultaneous_voices": 4
+  },
+  "context_required": {
+    "landmark_expectations": []
+  },
+  "curation_policy": "deterministic: ELIGIBLE + VALID provenance + VALID schema + explicit approval",
+  "curation_status": "APPROVED",
+  "essential_properties": [
+    "backbeat function on beats 2 and 4",
+    "eighth-note pulse continuity",
+    "straight feel; no swing",
+    "support role"
+  ],
+  "generalization_notes": "Generalized from the abstraction's dominant family: backbeat plus eighth pulse across many sounding bars. Bar identifiers, hit streams and per-pattern probabilities were deliberately discarded.",
+  "id": "DR_BACKBEAT_DRIVE_FAMILY",
+  "identity_policy": {
+    "may_override_required_landmark": false,
+    "on_conflict": "REJECT_CANDIDATE",
+    "precedence": "HIGH_REQUIRED_EAB_LANDMARK_OVER_GENERIC"
+  },
+  "instrument": "drums",
+  "library_version": "PL-0.1",
+  "musical_function": "steady backbeat support with an eighth-note pulse",
+  "must_not_copy": [
+    "source event stream",
+    "per-bar performance map",
+    "hit timestamps",
+    "MIDI notes or ticks",
+    "exact velocity values",
+    "microtiming sequences",
+    "literal fill sequences",
+    "source bar numbers",
+    "song section identifiers"
+  ],
+  "provenance": [
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "227 hits and 14 observed patterns classified into families by the M2R.2B abstraction.",
+      "epistemic": "OBSERVED",
+      "stage": "SOURCE_EVIDENCE"
+    },
+    {
+      "artifacts": [
+        "analysis/drum_groove_abstraction.json"
+      ],
+      "detail": "Compressed 14 patterns into families; the dominant family carries backbeat plus eighth pulse.",
+      "epistemic": "DERIVED",
+      "stage": "ABSTRACTION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Reduced to a role-based function: steady backbeat support, independent of any song.",
+      "epistemic": "GENERALIZED",
+      "stage": "GENERALIZATION"
+    },
+    {
+      "artifacts": [],
+      "detail": "Assessed against the ten generalizability questions; verdict ELIGIBLE.",
+      "epistemic": "CURATED",
+      "stage": "CURATION"
+    }
+  ],
+  "schema_version": "PL-SCHEMA-0.1",
+  "source_abstraction": {
+    "abstracted_concepts": [
+      "backbeat drive family",
+      "eighth pulse",
+      "continuation behaviour"
+    ],
+    "source_artifact": "analysis/drum_groove_abstraction.json",
+    "source_bar_map_used": false
+  },
+  "validation_evidence": [
+    "M2R.3B: abstracted family-driven realization validated as executable",
+    "M2R.5: naturalization validated that the family survives performer detail",
+    "M2R.6: contextual perceptual gate; no kit promotion derived from it"
+  ],
+  "version": "1.0.0"
+}

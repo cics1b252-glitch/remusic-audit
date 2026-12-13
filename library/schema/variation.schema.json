@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "library/schema/variation.schema.json",
+  "title": "Variation Entry (PL-0.1)",
+  "description": "A generalized variation over a groove family, expressed as an allowed colour or density adjustment. Never stores source positions, probabilities tied to the source performance, or hit lists.",
+  "type": "object",
+  "required": ["id", "version", "instrument", "behavior_type", "musical_function",
+               "compatibility", "essential_properties", "adaptable_properties",
+               "constraints", "identity_policy", "provenance",
+               "source_abstraction", "validation_evidence", "curation_status"],
+  "properties": {
+    "behavior_type": {"const": "VARIATION"},
+    "constraints": {
+      "type": "object",
+      "required": ["parent_behavior"],
+      "properties": {
+        "parent_behavior": {"type": "string", "minLength": 1},
+        "effect": {
+          "enum": ["DENSITY_INCREASE", "DENSITY_REDUCTION", "ACCENT_MARK",
+                   "ORNAMENT_COLOR", "ENTRY_COLOR", "RESOLVE_RELEASE"]
+        },
+        "effect_range": {"type": "object"},
+        "forbids_required_behaviors": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
